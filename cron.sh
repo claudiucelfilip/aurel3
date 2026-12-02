@@ -8,6 +8,10 @@
 
 set -uo pipefail
 
+if [ -f "$HOME/trading-retirement/disabled" ]; then
+    exit 0
+fi
+
 cd /root/aurel3
 LOGFILE="/root/aurel3/data/runtime.log"
 COMMAND="${1:-signal_scan}"
